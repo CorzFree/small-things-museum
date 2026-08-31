@@ -38,7 +38,7 @@ jobs:
         run: npm run build:github
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          NEXT_PUBLIC_SITE_URL: https://corzfree.cn/small-things-museum
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4

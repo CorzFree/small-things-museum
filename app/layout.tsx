@@ -3,7 +3,7 @@ import './globals.css';
 
 const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ??
-  'https://corzfree.github.io/small-things-museum'
+      'https://corzfree.cn/small-things-museum'
 ).replace(/\/$/, '');
 
 export const metadata: Metadata = {

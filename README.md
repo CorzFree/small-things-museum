@@ -2,7 +2,7 @@
 
 把今天一件不起眼的小事，郑重其事地放进博物馆。
 
-**在线使用：<https://corzfree.github.io/small-things-museum/>**
+**在线使用：<https://corzfree.cn/small-things-museum/>**
 
 输入一件日常小事并选择心情，页面会生成一张博物馆展签。你可以切换严肃、诗意和荒诞三种策展口吻，重新策展、分享可复现链接，或下载一张藏品卡。
 
