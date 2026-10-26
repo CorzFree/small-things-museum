@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { buildExhibitUrl, readExhibitParams } from './share-url.mjs';
 
 const moods = ['有点得意', '松了一口气', '平平无奇', '微微狼狈', '很想纪念', '说不清楚'] as const;
 const tones = ['严肃', '诗意', '荒诞'] as const;
@@ -120,7 +121,7 @@ export default function Home() {
   const colors = moodMeta[exhibit.mood];
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
+    const params = readExhibitParams(window.location.href);
     const thing = params.get('thing')?.trim();
     const mood = params.get('mood') as Mood | null;
     const tone = params.get('tone') as Tone | null;
@@ -141,13 +142,7 @@ export default function Home() {
 
   useEffect(() => {
     if (!isGenerated) return;
-    const url = new URL(window.location.href);
-    url.search = '';
-    url.searchParams.set('thing', exhibit.thing);
-    url.searchParams.set('mood', exhibit.mood);
-    url.searchParams.set('tone', exhibit.tone);
-    url.searchParams.set('seed', String(exhibit.seed));
-    url.hash = 'exhibit';
+    const url = buildExhibitUrl(window.location.href, exhibit);
     window.history.replaceState(null, '', url);
     document.title = `${item.title} · 小事典藏局`;
   }, [exhibit, isGenerated, item.title]);
@@ -309,7 +304,7 @@ export default function Home() {
             <button className="primary-button" type="submit"><span>{isGenerated ? '重新收入馆藏' : '收入馆藏'}</span><span aria-hidden="true">↗</span></button>
           </form>
 
-          <p className="privacy-note"><span aria-hidden="true">◎</span> 无需登录。你的文字只留在这个链接里。</p>
+          <p className="privacy-note"><span aria-hidden="true">◎</span> 无需登录。作品在本机生成；链接含完整文字，请只分享给信任的人。</p>
         </section>
 
         <section className="exhibit-panel" id="exhibit" aria-labelledby="preview-title">

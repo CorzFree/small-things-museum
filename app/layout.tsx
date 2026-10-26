@@ -7,6 +7,7 @@ const siteUrl = (
 ).replace(/\/$/, '');
 
 export const metadata: Metadata = {
+  referrer: 'no-referrer',
   metadataBase: new URL(`${siteUrl}/`),
   title: '小事典藏局 · Museum of Small Things',
   description: '把今天一件不起眼的小事，郑重其事地放进博物馆。',
